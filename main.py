@@ -413,19 +413,21 @@ def solve(data):
 
 
 def main():
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = []
     try:
-        names = [name for name in os.listdir("/input")
+        names = [name for name in os.listdir(input_dir)
                  if name.endswith(".in")]
     except OSError:
         names = []
     if names:
         name = sorted(names)[0]
-        with open("/input/" + name, "rb") as fh:
+        with open(os.path.join(input_dir, name), "rb") as fh:
             data = fh.read()
         result = solve(data)
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/" + name[:-3] + ".out", "w") as fh:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, name[:-3] + ".out"), "w") as fh:
             fh.write(result)
     else:
         sys.stdout.write(solve(sys.stdin.buffer.read()))
